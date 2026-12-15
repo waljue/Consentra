@@ -94,13 +94,13 @@
   {
    "id": "sp-veeam",
    "appId": "aaaa0000-0000-0000-0000-000000000003",
-   "displayName": "Veeam Data Cloud EMEA",
+   "displayName": "Fabrikam Backup Cloud",
    "appOwnerOrganizationId": "765d554b-700c-43e4-8800-64c5d94f17fc",
-   "publisherName": "Veeam",
+   "publisherName": "Fabrikam",
    "verifiedPublisher": null,
    "servicePrincipalType": "Application",
    "servicePrincipalNames": [
-    "https://veeam.onmicrosoft.com/api"
+    "https://fabrikambackup.onmicrosoft.com/api"
    ],
    "tags": [
     "WindowsAzureActiveDirectoryIntegratedApp"
@@ -110,7 +110,7 @@
   {
    "id": "sp-miro",
    "appId": "aaaa0000-0000-0000-0000-000000000004",
-   "displayName": "Miro",
+   "displayName": "Tailspin Whiteboard",
    "appOwnerOrganizationId": "9188040d-6c67-4c5b-b112-36a304b66dad",
    "servicePrincipalType": "Application",
    "tags": [
@@ -176,7 +176,7 @@
   {
    "id": "sp-noowner",
    "appId": "f569b9c7-be15-4e87-86f7-87d30d02090b",
-   "displayName": "O365 LinkedIn Connection",
+   "displayName": "Legacy Sync Connector",
    "servicePrincipalType": "Application",
    "tags": []
   },
@@ -193,10 +193,10 @@
   {
    "id": "sp-unused",
    "appId": "aaaa0000-0000-0000-0000-000000000011",
-   "displayName": "Old Vendor Portal",
+   "displayName": "Adatum Vendor Portal",
    "appOwnerOrganizationId": "33333333-3333-3333-3333-333333333333",
    "verifiedPublisher": {
-    "displayName": "Old Vendor",
+    "displayName": "Adatum Corp",
     "verifiedPublisherId": "999"
    },
    "servicePrincipalType": "Application",
@@ -207,10 +207,10 @@
   {
    "id": "sp-saml",
    "appId": "aaaa0000-0000-0000-0000-000000000012",
-   "displayName": "SAML Vendor",
+   "displayName": "Northwind HR (SAML)",
    "appOwnerOrganizationId": "44444444-4444-4444-4444-444444444444",
    "verifiedPublisher": {
-    "displayName": "SAML Vendor",
+    "displayName": "Northwind Traders",
     "verifiedPublisherId": "777"
    },
    "servicePrincipalType": "Application",
