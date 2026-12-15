@@ -1,0 +1,501 @@
+{
+ "rawSchemaVersion": 1,
+ "collector": {
+  "name": "fixture",
+  "version": "0"
+ },
+ "generatedAt": "2026-12-15T06:00:00Z",
+ "tenant": {
+  "id": "11111111-1111-1111-1111-111111111111",
+  "displayName": "Fixture Tenant",
+  "verifiedDomains": [
+   {
+    "name": "fixture.onmicrosoft.com",
+    "isInitial": true
+   },
+   {
+    "name": "fixture.example",
+    "isDefault": true
+   }
+  ]
+ },
+ "scan": {
+  "extended": true,
+  "scopes": [
+   "Directory.Read.All",
+   "Application.Read.All",
+   "AuditLog.Read.All",
+   "Policy.Read.All"
+  ]
+ },
+ "coverage": {
+  "grants": {
+   "state": "ok"
+  },
+  "servicePrincipals": {
+   "state": "ok"
+  },
+  "applications": {
+   "state": "ok"
+  },
+  "users": {
+   "state": "ok"
+  },
+  "assignments": {
+   "state": "ok"
+  },
+  "owners": {
+   "state": "ok"
+  },
+  "signInActivity": {
+   "state": "ok"
+  },
+  "consentPolicy": {
+   "state": "ok"
+  },
+  "appRoleAssignments": {
+   "state": "ok"
+  },
+  "resources": {
+   "state": "ok"
+  },
+  "directoryRoles": {
+   "state": "ok"
+  },
+  "agents": {
+   "state": "ok"
+  }
+ },
+ "servicePrincipals": [
+  {
+   "id": "sp-graph",
+   "appId": "00000003-0000-0000-c000-000000000000",
+   "displayName": "Microsoft Graph",
+   "appOwnerOrganizationId": "f8cdef31-a31e-4b4a-93e4-5f571e91255a",
+   "servicePrincipalType": "Application",
+   "tags": []
+  },
+  {
+   "id": "sp-mi",
+   "appId": "aaaa0000-0000-0000-0000-00000000000a",
+   "displayName": "app1",
+   "appOwnerOrganizationId": "f8cdef31-a31e-4b4a-93e4-5f571e91255a",
+   "servicePrincipalType": "ManagedIdentity",
+   "servicePrincipalNames": [
+    "aaaa0000-0000-0000-0000-00000000000a",
+    "https://identity.azure.net/abc="
+   ],
+   "alternativeNames": [
+    "isExplicit=False",
+    "/subscriptions/s1/resourceGroups/rg/providers/Microsoft.Web/sites/app1"
+   ],
+   "tags": []
+  },
+  {
+   "id": "sp-veeam",
+   "appId": "aaaa0000-0000-0000-0000-000000000003",
+   "displayName": "Veeam Data Cloud EMEA",
+   "appOwnerOrganizationId": "765d554b-700c-43e4-8800-64c5d94f17fc",
+   "publisherName": "Veeam",
+   "verifiedPublisher": null,
+   "servicePrincipalType": "Application",
+   "servicePrincipalNames": [
+    "https://veeam.onmicrosoft.com/api"
+   ],
+   "tags": [
+    "WindowsAzureActiveDirectoryIntegratedApp"
+   ],
+   "accountEnabled": true
+  },
+  {
+   "id": "sp-miro",
+   "appId": "aaaa0000-0000-0000-0000-000000000004",
+   "displayName": "Miro",
+   "appOwnerOrganizationId": "9188040d-6c67-4c5b-b112-36a304b66dad",
+   "servicePrincipalType": "Application",
+   "tags": [
+    "WindowsAzureActiveDirectoryIntegratedApp"
+   ]
+  },
+  {
+   "id": "sp-xss",
+   "appId": "aaaa0000-0000-0000-0000-000000000005",
+   "displayName": "x' onmouseover='alert(1)",
+   "appOwnerOrganizationId": "22222222-2222-2222-2222-222222222222",
+   "publisherName": "\"><svg onload=alert(1)>",
+   "verifiedPublisher": {
+    "displayName": "Contoso Ltd",
+    "verifiedPublisherId": "123456"
+   },
+   "notes": "</script><img src=x onerror=alert(1)> it's $' and $&   =cmd",
+   "servicePrincipalType": "Application",
+   "tags": [
+    "WindowsAzureActiveDirectoryIntegratedApp",
+    "<b>tag</b>"
+   ],
+   "passwordCredentials": [
+    {
+     "displayName": "added by attacker",
+     "startDateTime": "2026-11-01T00:00:00Z",
+     "endDateTime": "2027-11-01T00:00:00Z"
+    }
+   ]
+  },
+  {
+   "id": "sp-home",
+   "appId": "aaaa0000-0000-0000-0000-000000000006",
+   "displayName": "Home App",
+   "appOwnerOrganizationId": "11111111-1111-1111-1111-111111111111",
+   "servicePrincipalType": "Application",
+   "tags": [
+    "WindowsAzureActiveDirectoryIntegratedApp"
+   ]
+  },
+  {
+   "id": "sp-agent",
+   "appId": "aaaa0000-0000-0000-0000-000000000007",
+   "displayName": "Mail-Agent Identity",
+   "servicePrincipalType": "ServiceIdentity",
+   "@odata.type": "#microsoft.graph.agentIdentity",
+   "agentIdentityBlueprintId": "aaaa0000-0000-0000-0000-0000000000b1",
+   "tags": [],
+   "createdByAppId": "cccc0000-0000-0000-0000-00000000000c"
+  },
+  {
+   "id": "sp-bot",
+   "appId": "aaaa0000-0000-0000-0000-000000000008",
+   "displayName": "HR Bot (Microsoft Copilot Studio)",
+   "appOwnerOrganizationId": "11111111-1111-1111-1111-111111111111",
+   "servicePrincipalType": "Application",
+   "tags": [
+    "WindowsAzureActiveDirectoryIntegratedApp",
+    "power-virtual-agents-3102c6a9-7dc9-b28e-f7e3-f95909945492"
+   ],
+   "notes": "This application is required to support messaging and authentication for an individual chatbot built with Power Virtual Agents. Bot Id: x"
+  },
+  {
+   "id": "sp-noowner",
+   "appId": "f569b9c7-be15-4e87-86f7-87d30d02090b",
+   "displayName": "O365 LinkedIn Connection",
+   "servicePrincipalType": "Application",
+   "tags": []
+  },
+  {
+   "id": "sp-mscorp",
+   "appId": "aaaa0000-0000-0000-0000-000000000010",
+   "displayName": "Azure AD Assessment",
+   "appOwnerOrganizationId": "72f988bf-86f1-41af-91ab-2d7cd011db47",
+   "servicePrincipalType": "Application",
+   "tags": [
+    "WindowsAzureActiveDirectoryIntegratedApp"
+   ]
+  },
+  {
+   "id": "sp-unused",
+   "appId": "aaaa0000-0000-0000-0000-000000000011",
+   "displayName": "Old Vendor Portal",
+   "appOwnerOrganizationId": "33333333-3333-3333-3333-333333333333",
+   "verifiedPublisher": {
+    "displayName": "Old Vendor",
+    "verifiedPublisherId": "999"
+   },
+   "servicePrincipalType": "Application",
+   "tags": [
+    "WindowsAzureActiveDirectoryIntegratedApp"
+   ]
+  },
+  {
+   "id": "sp-saml",
+   "appId": "aaaa0000-0000-0000-0000-000000000012",
+   "displayName": "SAML Vendor",
+   "appOwnerOrganizationId": "44444444-4444-4444-4444-444444444444",
+   "verifiedPublisher": {
+    "displayName": "SAML Vendor",
+    "verifiedPublisherId": "777"
+   },
+   "servicePrincipalType": "Application",
+   "tags": [
+    "WindowsAzureActiveDirectoryIntegratedApp"
+   ],
+   "preferredSingleSignOnMode": "saml",
+   "keyCredentials": [
+    {
+     "type": "AsymmetricX509Cert",
+     "startDateTime": "2026-01-01T00:00:00Z",
+     "endDateTime": "2029-01-01T00:00:00Z"
+    }
+   ],
+   "passwordCredentials": [
+    {
+     "startDateTime": "2026-01-01T00:00:00Z",
+     "endDateTime": "2029-01-01T00:00:00Z"
+    }
+   ]
+  },
+  {
+   "id": "sp-cs",
+   "appId": "cccc0000-0000-0000-0000-00000000000c",
+   "displayName": "Microsoft Copilot Studio",
+   "appOwnerOrganizationId": "f8cdef31-a31e-4b4a-93e4-5f571e91255a",
+   "servicePrincipalType": "Application",
+   "tags": []
+  }
+ ],
+ "applications": [
+  {
+   "id": "app-home",
+   "appId": "aaaa0000-0000-0000-0000-000000000006",
+   "displayName": "Home App",
+   "createdDateTime": "2026-12-05T00:00:00Z",
+   "passwordCredentials": [
+    {
+     "displayName": "prod",
+     "startDateTime": "2026-12-05T00:00:00Z",
+     "endDateTime": "2028-12-05T00:00:00Z"
+    }
+   ]
+  },
+  {
+   "id": "app-bot",
+   "appId": "aaaa0000-0000-0000-0000-000000000008",
+   "displayName": "HR Bot (Microsoft Copilot Studio)",
+   "createdDateTime": "2025-01-01T00:00:00Z"
+  },
+  {
+   "id": "app-nosp",
+   "appId": "aaaa0000-0000-0000-0000-000000000099",
+   "displayName": "Registration without SP",
+   "createdDateTime": "2025-06-01T00:00:00Z",
+   "passwordCredentials": [
+    {
+     "startDateTime": "2025-06-01T00:00:00Z",
+     "endDateTime": "2026-06-01T00:00:00Z"
+    }
+   ]
+  },
+  {
+   "id": "app-bp",
+   "@odata.type": "#microsoft.graph.agentIdentityBlueprint",
+   "appId": "aaaa0000-0000-0000-0000-0000000000b1",
+   "displayName": "Mail Agent Blueprint",
+   "createdDateTime": "2026-10-01T00:00:00Z",
+   "passwordCredentials": [
+    {
+     "startDateTime": "2026-10-01T00:00:00Z",
+     "endDateTime": "2027-04-01T00:00:00Z"
+    }
+   ]
+  }
+ ],
+ "oauth2PermissionGrants": [
+  {
+   "id": "g-veeam",
+   "clientId": "sp-veeam",
+   "resourceId": "sp-graph",
+   "consentType": "AllPrincipals",
+   "scope": "openid Mail.ReadWrite User.Read"
+  },
+  {
+   "id": "g-miro",
+   "clientId": "sp-miro",
+   "resourceId": "sp-graph",
+   "consentType": "AllPrincipals",
+   "scope": "Files.ReadWrite.All"
+  },
+  {
+   "id": "g-xss-o'q",
+   "clientId": "sp-xss",
+   "resourceId": "sp-graph",
+   "consentType": "Principal",
+   "principalId": "u1",
+   "scope": "Mail.Send offline_access"
+  },
+  {
+   "id": "g-xss-2",
+   "clientId": "sp-xss",
+   "resourceId": "sp-graph",
+   "consentType": "Principal",
+   "principalId": "u2",
+   "scope": "Mail.Send"
+  },
+  {
+   "id": "g-deleted",
+   "clientId": "sp-deleted",
+   "resourceId": "sp-graph",
+   "consentType": "AllPrincipals",
+   "scope": "User.Read"
+  },
+  {
+   "id": "g-unused",
+   "clientId": "sp-unused",
+   "resourceId": "sp-graph",
+   "consentType": "AllPrincipals",
+   "scope": "Sites.Read.All"
+  }
+ ],
+ "users": [
+  {
+   "id": "u1",
+   "userPrincipalName": "anna@fixture.example"
+  },
+  {
+   "id": "u2",
+   "userPrincipalName": "ben@fixture.example"
+  }
+ ],
+ "assignments": {
+  "sp-veeam": [
+   {
+    "id": "as1",
+    "principalId": "u1",
+    "principalType": "User"
+   },
+   {
+    "id": "as2",
+    "principalId": "grp1",
+    "principalType": "Group"
+   }
+  ],
+  "sp-home": []
+ },
+ "owners": {
+  "sp-home": [],
+  "sp-veeam": [],
+  "sp-xss": [
+   {
+    "id": "o1",
+    "userPrincipalName": "owner@fixture.example"
+   }
+  ],
+  "sp-agent": []
+ },
+ "signInActivities": [
+  {
+   "appId": "aaaa0000-0000-0000-0000-000000000003",
+   "lastSignInActivity": {
+    "lastSignInDateTime": "2026-05-29T06:00:00Z"
+   },
+   "delegatedClientSignInActivity": {
+    "lastSignInDateTime": "2026-05-29T06:00:00Z"
+   }
+  },
+  {
+   "appId": "aaaa0000-0000-0000-0000-000000000005",
+   "lastSignInActivity": {
+    "lastSignInDateTime": "2026-12-10T06:00:00Z"
+   },
+   "applicationAuthenticationClientSignInActivity": {
+    "lastSignInDateTime": "2026-12-10T06:00:00Z"
+   }
+  },
+  {
+   "appId": "aaaa0000-0000-0000-0000-000000000004",
+   "lastSignInActivity": {
+    "lastSignInDateTime": "2026-10-01T06:00:00Z"
+   }
+  },
+  {
+   "appId": "00000003-0000-0000-c000-000000000000",
+   "delegatedResourceSignInActivity": {
+    "lastSignInDateTime": "2026-12-14T06:00:00Z"
+   }
+  }
+ ],
+ "consentPolicy": {
+  "permissionGrantPoliciesAssigned": [
+   "ManagePermissionGrantsForSelf.microsoft-user-default-legacy"
+  ],
+  "adminConsentWorkflowEnabled": false,
+  "adminConsentReviewers": 0,
+  "graphPermissionClassifications": 0
+ },
+ "resources": {
+  "sp-graph": {
+   "appId": "00000003-0000-0000-c000-000000000000",
+   "displayName": "Microsoft Graph",
+   "appRoles": [
+    {
+     "id": "r-mailrw",
+     "value": "Mail.ReadWrite",
+     "displayName": "Read and write mail in all mailboxes"
+    },
+    {
+     "id": "r-rm",
+     "value": "RoleManagement.ReadWrite.Directory",
+     "displayName": "Read and write all directory RBAC settings"
+    },
+    {
+     "id": "r-custom",
+     "value": "Custom.Thing.ReadWrite.All",
+     "displayName": "Custom thing"
+    }
+   ],
+   "scopes": [
+    {
+     "id": "s-mailrw",
+     "value": "Mail.ReadWrite",
+     "adminConsentDisplayName": "Read and write access to user mail"
+    }
+   ]
+  }
+ },
+ "appRoleAssignments": {
+  "sp-mi": [
+   {
+    "id": "ara-mi",
+    "appRoleId": "r-mailrw",
+    "resourceId": "sp-graph",
+    "resourceDisplayName": "Microsoft Graph"
+   }
+  ],
+  "sp-home": [
+   {
+    "id": "ara-home",
+    "appRoleId": "r-rm",
+    "resourceId": "sp-graph"
+   }
+  ],
+  "sp-xss": [
+   {
+    "id": "ara-xss",
+    "appRoleId": "r-custom",
+    "resourceId": "sp-graph"
+   }
+  ],
+  "sp-unused": [
+   {
+    "id": "ara-def",
+    "appRoleId": "00000000-0000-0000-0000-000000000000",
+    "resourceId": "sp-home"
+   }
+  ]
+ },
+ "directoryRoles": {
+  "definitions": [
+   {
+    "id": "d-ga",
+    "displayName": "Global Administrator",
+    "isPrivileged": true
+   },
+   {
+    "id": "d-rdr",
+    "displayName": "Directory Readers",
+    "isPrivileged": false
+   }
+  ],
+  "assignments": [
+   {
+    "id": "ra1",
+    "principalId": "sp-saml",
+    "roleDefinitionId": "d-rdr",
+    "directoryScopeId": "/"
+   },
+   {
+    "id": "ra2",
+    "principalId": "sp-noowner",
+    "roleDefinitionId": "d-ga",
+    "directoryScopeId": "/"
+   }
+  ]
+ }
+}

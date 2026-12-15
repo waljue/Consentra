@@ -1,103 +1,72 @@
-# Consentra - Export Entra OAuth2 Grants
+# Consentra: app consent and permission review for Microsoft Entra ID
 
-PowerShell script that inventories Entra ID OAuth delegated consents, enriches them with service principal metadata, and produces both CSV and interactive HTML reports for security reviews.
+Consentra lists every app in your tenant with what it may do and whether it is still used: delegated permissions (admin and user consent), application permissions, directory roles, owners, credentials and last sign-in. The result is a single HTML report you can filter, export and print.
 
-## ✨ Features
+The same tool runs in the browser on [whennotif.io/tools/consentra](https://whennotif.io/tools/consentra). This script produces the identical report from PowerShell, for example for scheduled reviews or tenants where you prefer not to use a browser sign-in.
 
-- Queries `oauth2PermissionGrants` via Microsoft Graph and deduplicates grants per enterprise application.
-- Pulls extended service principal metadata (publisher, verified publisher, service principal names, tags).
-- Classifies apps as Microsoft, tenant-owned, or third party using multiple heuristics.
-- Includes hidden enterprise applications by enriching the data set with the complete tenant service principal inventory.
-- Highlights risky scopes (e.g., `*ReadWrite*`, `Directory.AccessAsUser.All`) and flags low-impact grants.
-- Generates outputs:
-  - **CSV** with raw data and metadata for spreadsheets or SIEM ingestion.
-  - **HTML** dashboard with search, consent-type chips, Microsoft/third-party toggles, vendor tags, alphabetical sort toggle, and CSV export of any filtered view.
+![Overview](./demo_02.png)
 
+![App details](./demo_01.png)
 
-- **Demo - Overview**: 
+*Screenshots from synthetic demo data.*
 
-![Demo - Overview](./demo_02.png)
+## What the report shows
 
+- **Type and owner** of every service principal, the way the Entra portal defines them: enterprise application, Microsoft application, managed identity, agent identity, agent blueprint, app registration without service principal. The owner (Microsoft, this tenant, another organization with or without a verified publisher, personal Microsoft account) is decided by the owner tenant ID only, never by names.
+- **Risk** per permission from a curated catalog: Tier 0 (path to Global Administrator), Critical, Elevated, Low. Covers delegated and application permissions and directory roles, with the reasons for each rating.
+- **Usage** from the last sign-in activity (active, idle, stale, no sign-in) and a **cleanup candidates** list with a safe disable-then-delete procedure.
+- **Hygiene**: owners, user and group assignments, secrets and certificates (expired, long-lived, added to a third-party app), agents without owner.
+- **Tenant consent settings**: user consent policy, admin consent workflow, permission classifications.
+- **Data coverage**: if a data source could not be read (missing role or permission), the report says so instead of showing zero.
+- Copy-ready PowerShell commands to remove a single scope, a whole grant, an application permission, or to disable and delete an app. CSV export per app and per permission. Light theme and print / PDF view.
 
-- **Demo - App Detail**: 
-
-![Demo - App Detail](./demo_01.png)
-
-
-## ✅ Prerequisites
+## Requirements
 
 | Requirement | Notes |
 | --- | --- |
-| PowerShell 7.2+ (recommended) or Windows PowerShell 5.1 | Script was tested on PowerShell 7; older hosts should enforce TLS 1.2. |
-| Microsoft Graph PowerShell SDK | Install with `Install-Module Microsoft.Graph.Authentication -Scope CurrentUser`. |
-| Graph permissions | The signed-in identity must be able to consent to **Directory.Read.All** and **Application.Read.All** (admin consent recommended). |
-| Internet access | Calls the Microsoft Graph `beta` and `v1.0` endpoints. |
+| PowerShell 7.2 or later | Windows PowerShell 5.1 is not supported. |
+| Microsoft Graph PowerShell | `Install-Module Microsoft.Graph.Authentication -Scope CurrentUser` |
+| Permissions (delegated, read-only) | `Directory.Read.All`, `Application.Read.All`. With `-Extended` also `AuditLog.Read.All` and `Policy.Read.All`. An administrator may have to consent. |
+| Entra role for `-Extended` | Sign-in activity needs Reports Reader, Security Reader or Security Administrator. |
 
-> ℹ️ The script auto-connects if no existing Graph context is found, but you can connect manually (see below) to control the scope consent and profile selection.
+The script only reads. It never changes anything in the tenant; the commands in the report are for you to review and run yourself.
 
-## 🚀 Setup
-
-```powershell
-Install-Module Microsoft.Graph.Authentication -Scope CurrentUser
-Import-Module Microsoft.Graph.Authentication
-# Optional: pick needed profile (beta is default when using Invoke-MgGraphRequest)
-# Select-MgProfile -Name beta
-Connect-MgGraph -Scopes 'Directory.Read.All','Application.Read.All','DirectoryRecommendations.Read.All'
-```
-
-If `Connect-MgGraph` prompts for admin consent, ensure you sign in with an account that can grant those scopes tenant-wide.
-
-## ▶️ Usage
-
-Run the script from the repo root (or provide the full path):
+## Usage
 
 ```powershell
-# Export all grants
+# Permissions, owners, classification
 ./consentra.ps1
 
-# Filter to apps whose display name contains "ServiceNow"
-./consentra.ps1 -AppNameContains "ServiceNow"
+# Recommended: adds app usage (last sign-in) and the tenant consent settings
+./consentra.ps1 -Extended
+
+# Another tenant, output folder, and the raw data as JSON (for SIEM or later re-rendering)
+./consentra.ps1 -Extended -TenantId contoso.onmicrosoft.com -OutputPath ./reports -RawJson
+
+# Use an existing Connect-MgGraph session
+./consentra.ps1 -Extended -UseExistingConnection
 ```
 
-> 💡 On Windows PowerShell run `.\consentra.ps1`; on macOS/Linux under PowerShell 7 you can use `./consentra.ps1` as shown above.
+Output: `Consentra_<domain>_<yyyy-mm-dd>.html` (and `..._raw.json` with `-RawJson`). Open the HTML file in any current browser. It works offline and loads nothing from the internet.
 
-Outputs are written to the current directory:
+The report contains user names and tenant configuration. Treat it as confidential.
 
-- `OAuth2_Consent_Apps_<timestamp>.csv`
-- `OAuth2_Consent_Report_<timestamp>.html`
+## How it works
 
-You can open the HTML file locally in any modern browser.
+`consentra.ps1` only collects data from Microsoft Graph (paging, `$batch`, retry on throttling) and writes it into `report-template.html`. All classification, risk rating and display happens inside the report, which is built from the same code as the web version. Both always produce the same result.
 
-## 📊 HTML report overview
+The report runs under a Content Security Policy that allows only its own script; app names and notes from other tenants are always shown as text.
 
-- **Status chips**: toggle all, critical, elevated, or low-impact apps.
-- **Vendor chips**: quickly isolate Microsoft or verified third-party apps using the built-in classification.
-- **Consent chips**: click on the `Admin Consent` / `User Consent` tags in a card to filter by consent type.
-- **Search box**: type to filter by app display name; `⌘/` or `Ctrl+/` focuses the search.
-- **Sort button**: `Sort A→Z` toggles between ascending and descending alphabetical order.
-- **Metadata panel**: expand a card to review publisher, domains, service principal names, tags, and consent details.
-- **Inline CSV export**: the `Export CSV` button downloads the currently filtered subset without re-running the script.
+If `report-template.html` is missing next to the script, it is downloaded from `https://whennotif.io/tools/consentra/report-template.html` (`-TemplatePath` and `-TemplateUrl` change this).
 
-## 📁 CSV schema
+## Tests
 
-The CSV contains the following key columns:
+```powershell
+./tests/Test-Consentra.ps1
+```
 
-- `clientName`, `clientAppId`: display name and AppId of the enterprise application.
-- `status`: `pass`, `warn`, or `fail` based on scope analysis (critical `ReadWrite` scopes drive `fail`).
-- `isMicrosoft`, `isThirdParty`: vendor classification flags.
-- `publisher`, `publisherDomain`, `verifiedPublisherName`, `verifiedPublisherId`, `appOwnerOrgId`.
-- `servicePrincipalNames`, `servicePrincipalTags`, `servicePrincipalType`.
-- `adminScopes`, `userScopes`: semicolon-separated `resource:scope` pairs.
-- `userCount`: distinct user count for delegated grants.
-- `tags`: the same set of label chips shown in the HTML report (admin/user consent, usage counts, vendor).
+Runs the script against a fake Microsoft Graph built from `tests/fixture-raw.json` (synthetic data, including names with HTML and script payloads) and checks paging, throttling, missing permissions and the generated report.
 
-## 🛠️ Troubleshooting
+## Version 1
 
-- **Missing data**: ensure the account you use has sufficient permissions and that the tenant contains delegated OAuth grants.
-- **Graph throttling**: the script batches service principal metadata requests in chunks of 20; if you hit throttling, re-run after a short delay.
-- **Locale mismatches**: the HTML sorting uses invariant lowercase comparisons; display names with leading punctuation may group separately.
-- **Consent errors**: if automatic `Connect-MgGraph` fails, run it manually before executing the script so you can resolve MFA or approval prompts.
-
-## 🤝 Contributing
-
-Feel free to open issues or pull requests with enhancements—ideas include additional report filters, support for application permissions, or wiring the exporter into scheduled automation (Azure Functions, GitHub Actions, etc.).
+Version 1 (heuristic classification, its own HTML report) is available in the Git history, tag `v1`.

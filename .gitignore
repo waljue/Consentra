@@ -17,3 +17,6 @@ config.json
 
 Oauth*.html
 Oauth*.csv
+# Reports and raw data contain tenant data
+Consentra_*.html
+Consentra_*.json
